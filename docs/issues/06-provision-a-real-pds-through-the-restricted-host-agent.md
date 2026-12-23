@@ -43,7 +43,7 @@ Credential preflight alone does not enable a non-local worker. The subsequent pr
 
 ## Private staging control path — October 28, 2026
 
-The [private staging provisioning contract](../private-staging-provisioning.md) adds explicit production-mode opt-in, agent-only owner submission and a separate durable worker queue. Existing authentication, entitlement, recovery and agent authority checks remain in force. The worker does not enable other local lifecycle consumers. Live acceptance remains open: Kvant's authorized one-slot staging node already has one retained placement, and the fresh native interruption/replay drill requires designated spare capacity.
+The [private staging provisioning contract](../private-staging-provisioning.md) adds explicit production-mode opt-in, agent-only owner submission and a separate durable worker queue. Existing authentication, entitlement, recovery and agent authority checks remain in force. The worker does not enable other local lifecycle consumers. Live acceptance remains open: the development host's authorized one-slot staging node already has one retained placement, and the fresh native interruption/replay drill requires designated spare capacity.
 
 ## Second-node native evidence — October 28, 2026
 

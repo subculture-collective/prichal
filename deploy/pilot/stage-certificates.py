@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage certificates for the one disposable Dozor pilot; never activate them."""
+"""Stage certificates for the one disposable production-server pilot; never activate them."""
 import hashlib
 import json
 import os

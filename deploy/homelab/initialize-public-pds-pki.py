@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create fresh transport trust for the fixed Kvant pilot; never replace retained keys."""
+"""Create fresh transport trust for the fixed development-host pilot; never replace retained keys."""
 import os
 from pathlib import Path
 import subprocess

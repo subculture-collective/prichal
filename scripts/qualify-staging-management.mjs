@@ -1,4 +1,4 @@
-// Fixed private Kvant management qualification. Never targets production accounts.
+// Fixed private development-host management qualification. Never targets production accounts.
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';

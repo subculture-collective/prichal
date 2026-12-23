@@ -1,10 +1,10 @@
-# Private Kvant management connection — October 11, 2026
+# Private development-host management connection — October 11, 2026
 
-The dedicated Kvant node is connected to a separate private management stack. Source commit `12bda879c9bfc5041095c4bae986b235fa56e0e0` supplies its API, worker, observer and disposable OIDC issuer. The immutable management image is `sha256:15685feeb202b34af17583c3bbb0d7e3142093be422462f0fc31d1d6ebdbd21f`. The frontend is installed outside T3 worktrees. Production management on Dozor, the Dozor public pilot and the original NUC PDS remain separate.
+The dedicated development-host node is connected to a separate private management stack. Source commit `12bda879c9bfc5041095c4bae986b235fa56e0e0` supplies its API, worker, observer and disposable OIDC issuer. The immutable management image is `sha256:15685feeb202b34af17583c3bbb0d7e3142093be422462f0fc31d1d6ebdbd21f`. The frontend is installed outside T3 worktrees. Production management on the monitoring host, the monitoring-host public pilot and the original app-server PDS remain separate.
 
 ## Scope and access
 
-The dashboard listens at `http://127.0.0.1:5177` on Kvant, API at loopback 8087 and disposable issuer at loopback 5558. Alice and Bob are synthetic qualification subjects, not production identities. A local, expiring entitlement grants one staging instance; no paid subscription or real account was enrolled. Existing local-mode database, listener and provisioning guards remain active.
+The dashboard listens at `http://127.0.0.1:5177` on the development host, API at loopback 8087 and disposable issuer at loopback 5558. Alice and Bob are synthetic qualification subjects, not production identities. A local, expiring entitlement grants one staging instance; no paid subscription or real account was enrolled. Existing local-mode database, listener and provisioning guards remain active.
 
 Private runtime configuration, encryption/enrollment keys, operator subjects and artifacts live in `~/.local/state/prichal-staging-management/`, mode 0700. The separate registry remains `prichal-staging-registry-postgres-1` on loopback 35435. Management PostgreSQL is distinct from native PDS SQLite and blob volumes.
 
@@ -36,8 +36,8 @@ Issue #3 is closed following the bootstrap merge. This connection adds private m
 
 A cleanly stopped guest and paused management writers produced a fresh checkpoint of the VM disk, registry logical dump, retained PKI/operator custody, management keys/artifacts/configuration, systemd units and immutable management image. The bounded staging maintenance window was 61.36 seconds. Restart and authenticated reconciliation retained native/edge container IDs; subsequent health returned `0.4.5036`, and the management qualification repeated successfully at 22:55:53 UTC with the same deployment and placement.
 
-AES-256-GCM ciphertext is retained on Kvant and independently at Dozor's `/srv/recovery/kvant/prichal-staging/staging-connection-20261011.pvm`. Ciphertext SHA-256 is `7c6195a3f3f0f38b0716584537b64b2ab8a12882569718f65e4d0883fdfaab78`. The existing separate private recovery-key copies remain required. Retrieving the Dozor copy and authenticated decryption recovered the exact trusted plaintext digest. Generated plaintext archives, image export and registry dump were removed. This new checkpoint was not boot-restored; the earlier empty-node restore does not prove recovery of its new placement and management state.
+AES-256-GCM ciphertext is retained on the development host and independently at the monitoring host's `$BACKUP_ROOT/prichal-staging/staging-connection-20261011.pvm`. Ciphertext SHA-256 is `7c6195a3f3f0f38b0716584537b64b2ab8a12882569718f65e4d0883fdfaab78`. The existing separate private recovery-key copies remain required. Retrieving the monitoring-host copy and authenticated decryption recovered the exact trusted plaintext digest. Generated plaintext archives, image export and registry dump were removed. This new checkpoint was not boot-restored; the earlier empty-node restore does not prove recovery of its new placement and management state.
 
-Fresh original-service checks returned NUC version `0.4.5027` and Dozor pilot version `0.4.5036`; Kuznya's VM retained PID 930757. The disposable smoke database was stopped after checks, with its volume retained.
+Fresh original-service checks returned app-server version `0.4.5027` and monitoring-host pilot version `0.4.5036`; the CI VM's VM retained PID 930757. The disposable smoke database was stopped after checks, with its volume retained.
 
 The connected-node checkpoint was subsequently boot-restored with an independent registry and management stack. Retained runtime IDs, node certificate/key pin, placement, service generation and owner isolation passed. See [the dated restore qualification](live-staging-connection-recovery.md) for the isolated procedure, stopped fixture state and remaining populated-account/public-cutover gates.

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   smoke:
     timeout-minutes: 30
-    # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+    # The deploy keys accept only the deploy runners' address, so this job needs their label.
     runs-on: [ubuntu-latest, kvant]
     steps:
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262

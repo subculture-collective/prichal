@@ -1,5 +1,5 @@
 [Unit]
-Description=Check retained Kvant public PDS recovery every minute
+Description=Check retained development-host public PDS recovery every minute
 
 [Timer]
 OnActiveSec=20

@@ -32,7 +32,7 @@ The fixture defines CPU/memory/PID limits, a 5 MiB per-upload limit and an isola
 
 ## October 15, 2026 evidence
 
-On Kvant's native Linux Docker, Go 1.27.1, Node 24.15.0 and pnpm 12.6.0:
+On the development host's native Linux Docker, Go 1.27.1, Node 24.15.0 and pnpm 12.6.0:
 
 - Three complete runs passed restart persistence, stopped-runtime 502, observed `ENOSPC`, upload failure/recovery, corruption refusal and restored login/record/image comparison. The final command-line run's private report is `.local/pds-storage/810a461d-9f24-4575-a3bd-57214e40656a/report.json`; it retained only stopped fixture containers with no stop failures. Earlier successful reports are `145067e6-fb24-449d-bb1e-e3b83cfeddc8` and `8ef714c0-cd01-4807-8479-2ba9214fadf0` under the same private directory.
 - The full `./scripts/dev.sh smoke` gate passed against the separate `prichal-storage-qualification` management volume: 44 Node checks, frontend production build, Go vet and all race-enabled Go packages. The package-manager bootstrap changed the lockfile during verification; that unrelated generated change was removed.

@@ -1,6 +1,6 @@
 # Private preview database backups
 
-This delivers the backup tooling portion of #127. The reviewed helper and systemd units from merged PR #162 were installed on Dozor on October 19. A live-source backup, isolated database restore and matching-image application-readiness restore passed. The nightly timer is enabled; its first natural execution remains pending. The preview application remains on schema 35 with its existing API/web images and open owner admission. [Live rollout evidence](live-preview-backup-rollout.md) records hashes, the private archive, schedule and remaining gates.
+This delivers the backup tooling portion of #127. The reviewed helper and systemd units from merged PR #162 were installed on the production server on October 19. A live-source backup, isolated database restore and matching-image application-readiness restore passed. The nightly timer is enabled; its first natural execution remains pending. The preview application remains on schema 35 with its existing API/web images and open owner admission. [Live rollout evidence](live-preview-backup-rollout.md) records hashes, the private archive, schedule and remaining gates.
 
 `deploy/production/preview-backup.py` provides three commands:
 
@@ -10,7 +10,7 @@ python3 /srv/apps/prichal/operations/preview-backup.py backup
 python3 /srv/apps/prichal/operations/preview-backup.py verify preview-<timestamp>-<UUID>.dump
 ```
 
-`verify` returns a fresh restore result without rewriting receipts or pruning. Qualification runs only in a complete repository checkout and writes synthetic artifacts under ignored `.local/preview-backups/<UUID>/`. Production backup/verify use only `/srv/apps/prichal/backups`. There are no caller-supplied database URLs, source container names or output directories. Python 3.11+ and Linux Docker are required; Dozor currently has Python 3.14.6. The pinned PostgreSQL image must already be present: the verifier uses `--pull=never`.
+`verify` returns a fresh restore result without rewriting receipts or pruning. Qualification runs only in a complete repository checkout and writes synthetic artifacts under ignored `.local/preview-backups/<UUID>/`. Production backup/verify use only `/srv/apps/prichal/backups`. There are no caller-supplied database URLs, source container names or output directories. Python 3.11+ and Linux Docker are required; the production server currently has Python 3.14.6. The pinned PostgreSQL image must already be present: the verifier uses `--pull=never`.
 
 ## Backup and restore boundaries
 
@@ -30,7 +30,7 @@ On failure, inspect the systemd result and private artifacts. Verify whether the
 
 The archive covers management PostgreSQL only. Native PDS SQLite databases, blobs, identity keys, OIDC client configuration, external routing, off-host custody and host-loss recovery have separate owners and procedures. A matching restored schema and successful `pg_restore` do not establish application readiness, copied-session revocation, job reconciliation or a browser sign-in.
 
-## Installation procedure on Dozor
+## Installation procedure on the production server
 
 Install from an exact reviewed checkout without updating the preview API, web images or management schema. Keep a copy and hash of any prior helper/units for rollback. `/srv/apps/prichal/operations/preview-backup.py` is a stable operations artifact, independent of the active application release. The units run as the existing `onnwee` operator with Docker group access and private permissions.
 
@@ -53,7 +53,7 @@ sudo systemctl enable --now prichal-preview-backup.timer
 systemctl list-timers prichal-preview-backup.timer --no-pager
 ```
 
-The timer runs nightly at 02:40 in the host's timezone, with up to ten minutes of randomized delay and catch-up after downtime. The service has a ten-minute startup limit, a 30-second stop window and restricted writable paths. The October 19 installation and manual live-source/application restore are recorded in the rollout evidence. The first natural nightly run passed on October 20 at 02:43 CDT, including an independently checked archive checksum and stopped 60-table/schema-35 restore; see the rollout evidence. Record that receipt, later failures and rollback evidence in this repository and the canonical Machinum Dozor host note; do not edit generated `~/.homelab/HOMELAB.md`.
+The timer runs nightly at 02:40 in the host's timezone, with up to ten minutes of randomized delay and catch-up after downtime. The service has a ten-minute startup limit, a 30-second stop window and restricted writable paths. The October 19 installation and manual live-source/application restore are recorded in the rollout evidence. The first natural nightly run passed on October 20 at 02:43 CDT, including an independently checked archive checksum and stopped 60-table/schema-35 restore; see the rollout evidence. Record that receipt, later failures and rollback evidence in this repository and the canonical operations-notes note for the production server; do not edit generated `~/.homelab/HOMELAB.md`.
 
 Rollback disables only `prichal-preview-backup.timer`, waits for or safely interrupts its owned running service, then restores the reviewed prior helper/units if present and reloads systemd. Retain all backup files and stopped verification containers. No application/database rollback is needed because the helper does not modify their release or source data.
 

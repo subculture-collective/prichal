@@ -1,9 +1,10 @@
+# Template: replace OPERATOR_HOME before installing. OPERATOR_HOME is the operator's home directory.
 [Unit]
 Description=Renew the fixed private Prichal staging node certificates
 After=prichal-staging-vm.service prichal-staging-agent-tunnel.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python /home/onnwee/.local/state/prichal-staging-control/renew-staging-certificates.py
+ExecStart=/usr/bin/python OPERATOR_HOME/.local/state/prichal-staging-control/renew-staging-certificates.py
 UMask=0077
 TimeoutStartSec=180

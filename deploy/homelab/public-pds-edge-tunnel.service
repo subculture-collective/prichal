@@ -1,8 +1,9 @@
+# Template: replace DEV_HOST_SSH_ALIAS before installing. DEV_HOST_SSH_ALIAS is the SSH host alias of the development host.
 [Unit]
-Description=Private SSH path to Kvant public staging PDS ingress
+Description=Private SSH path to development-host public staging PDS ingress
 
 [Service]
-ExecStart=/usr/bin/ssh -N -T -o ControlMaster=no -o ControlPath=none -o BatchMode=yes -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 172.20.0.1:34945:127.0.0.1:36724 kvant
+ExecStart=/usr/bin/ssh -N -T -o ControlMaster=no -o ControlPath=none -o BatchMode=yes -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 172.20.0.1:34945:127.0.0.1:36724 DEV_HOST_SSH_ALIAS
 Restart=on-failure
 RestartSec=5
 UMask=0077

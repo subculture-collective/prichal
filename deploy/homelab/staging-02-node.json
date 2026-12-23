@@ -5,7 +5,7 @@
   "provider": "owned-homelab",
   "region": "home-lan",
   "incrementalMonthlyProviderSpendCeilingUSD": 0,
-  "host": "kvant",
+  "host": "development-host",
   "isolation": "dedicated-ubuntu-kvm-guest",
   "nodeName": "prichal-staging-02",
   "resources": {
@@ -15,7 +15,7 @@
     "initialPdsSlotCeiling": 1
   },
   "storage": {
-    "proposedDirectory": "/mnt/fast1/apps/prichal-staging-02",
+    "proposedDirectory": "$VM_ROOT/prichal-staging-02",
     "requiredMountUUID": "6d24966a-f7db-42e5-b136-e3a6f6c3ac01"
   },
   "network": {
@@ -23,7 +23,7 @@
     "administration": "loopback-forward-over-pinned-ssh",
     "agentExposure": "private-mtls-only",
     "publicPortsOnGuest": [],
-    "publicEdgeHost": "almaz",
+    "publicEdgeHost": "main-server",
     "sshForward": "127.0.0.1:22270",
     "agentForward": "127.0.0.1:22271"
   },

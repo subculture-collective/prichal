@@ -1,6 +1,6 @@
 # Restricted pilot agent
 
-The node agent has a separate `PDS_MODE=pilot` for one fresh operator-selected PDS. This is the host runtime slice of the Dozor pilot. Production deployment and enrollment in the management API and worker remain closed. The existing NUC PDS is not adopted or changed.
+The node agent has a separate `PDS_MODE=pilot` for one fresh operator-selected PDS. This is the host runtime slice of the production-server pilot. Production deployment and enrollment in the management API and worker remain closed. The existing app-server PDS is not adopted or changed.
 
 ## Host policy
 
@@ -36,7 +36,7 @@ PDS_AGENT_CERT_FILE=/etc/prichal/pilot/agent.pem
 PDS_AGENT_KEY_FILE=/etc/prichal/pilot/agent-key.pem
 ```
 
-The paths illustrate the intended separation. The installed Dozor pilot uses a private `pki/` directory as recorded in [live bootstrap evidence](live-dozor-pilot.md). The agent listener must be a loopback IP. Its dedicated CA must verify the client certificate with common name `pds-ass-worker`; TLS 1.3 and mutual certificate authentication remain required. Do not give the API the socket, host credentials, policy file or client private key.
+The paths illustrate the intended separation. The installed production-server pilot uses a private `pki/` directory as recorded in [live bootstrap evidence](live-production-pilot.md). The agent listener must be a loopback IP. Its dedicated CA must verify the client certificate with common name `pds-ass-worker`; TLS 1.3 and mutual certificate authentication remain required. Do not give the API the socket, host credentials, policy file or client private key.
 
 The pilot handler accepts only `PUT /v1/instances/APPROVED_UUID` with `{}` and `GET /v1/instances/APPROVED_UUID`. Other UUIDs, runtime configuration, query parameters, member invitations, moderation, export and service mutations are unavailable. Enrollment is unavailable by default; the explicit host opt-in below enables only fixed first-account enrollment and withdrawal routes. A host-side controller can use the dedicated client certificate to exercise these two routes. Existing management clients still validate local endpoints and cannot drive this pilot.
 
@@ -52,7 +52,7 @@ The agent's health probe uses the retained private localhost TLS identity. The r
 
 ## Deployment boundary
 
-The fresh Dozor pilot now has a dedicated user service, private SSH edge tunnel and public route. See [live bootstrap evidence](live-dozor-pilot.md). Production node enrollment and worker placement remain closed. Preserve the NUC route and service throughout.
+The fresh production-server pilot now has a dedicated user service, private SSH edge tunnel and public route. See [live bootstrap evidence](live-production-pilot.md). Production node enrollment and worker placement remain closed. Preserve the app-server route and service throughout.
 
 With bounded first-account enrollment enabled, verify a native account, email confirmation, signed record/media and downstream visibility. Prove identity custody and a native restore before important accounts or invitations. Keep the pilot's policy, credentials, TLS identity and volumes together for recovery; rolling back code does not justify regenerating its keys or starting a second writer.
 

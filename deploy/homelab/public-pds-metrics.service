@@ -1,10 +1,12 @@
+# Template: replace OPERATOR_HOME and METRICS_USER_AT_HOST before installing. OPERATOR_HOME is the operator's home directory; METRICS_USER_AT_HOST is the user and address of the restricted metrics receiver on the monitoring host.
 [Unit]
-Description=Publish bounded public Kvant pilot expiry and operator status
+Description=Publish bounded public development-host pilot expiry and operator status
 After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/onnwee/.local/state/prichal-kvant-public-pds-metrics/publish.py
+Environment=PRICHAL_METRICS_TARGET=METRICS_USER_AT_HOST
+ExecStart=/usr/bin/python3 OPERATOR_HOME/.local/state/prichal-kvant-public-pds-metrics/publish.py
 TimeoutStartSec=45
 UMask=0077
 NoNewPrivileges=yes

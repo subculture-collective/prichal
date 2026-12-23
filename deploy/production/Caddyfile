@@ -1,4 +1,4 @@
-# Inner listener. TLS ends at Cloudflare; the Almaz edge forwards the original Host.
+# Inner listener. TLS ends at Cloudflare; the main-server edge forwards the original Host.
 {
 	admin off
 	auto_https off

@@ -1,5 +1,5 @@
 [Unit]
-Description=Restricted fresh Kvant public staging PDS agent
+Description=Restricted fresh development-host public staging PDS agent
 After=docker.service
 Requires=docker.service
 

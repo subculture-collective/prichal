@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Root-owned Almaz helper: change only the disposable pilot's public trust file."""
+"""Root-owned main-server helper: change only the disposable pilot's public trust file."""
 import hashlib
 import datetime
 import json

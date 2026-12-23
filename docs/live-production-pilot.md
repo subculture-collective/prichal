@@ -1,6 +1,6 @@
-# Fresh Dozor pilot evidence
+# Fresh production-server pilot evidence
 
-The separate PDS at `https://prichal-pds.subcult.tv` was provisioned by the restricted Prichal node agent on October 9, 2026. The existing NUC service at `pds.subcult.tv` remains unchanged. The management preview still runs `decd4442c8dba11b101c7165213fcfaec67b06ed` and cannot deploy or enroll this live instance.
+The separate PDS at `https://prichal-pds.subcult.tv` was provisioned by the restricted Prichal node agent on October 9, 2026. The existing app-server service at `pds.subcult.tv` remains unchanged. The management preview still runs `decd4442c8dba11b101c7165213fcfaec67b06ed` and cannot deploy or enroll this live instance.
 
 ## Installed bootstrap
 
@@ -8,10 +8,10 @@ The separate PDS at `https://prichal-pds.subcult.tv` was provisioned by the rest
 - Static binary SHA-256: `b3aa57061702842f7450278c26d3076563ea12a399d5c299c1222eea7ce5e45a`.
 - Instance: `e8e82a65-7aa8-4e37-9306-0de701bf1b19`, native PDS `0.4.5036`.
 - State: `/srv/apps/prichal/pilot/state`; immutable private policy and agent environment: `/etc/prichal/pilot/`; dedicated CA and mutual TLS certificates: `/etc/prichal/pilot/pki/`.
-- Dozor user unit: `prichal-pilot-agent.service`, loopback `127.0.0.1:9091`; enabled with user lingering. See [installed unit](../deploy/pilot/prichal-pilot-agent.service).
+- Production-server user unit: `prichal-pilot-agent.service`, loopback `127.0.0.1:9091`; enabled with user lingering. See [installed unit](../deploy/pilot/prichal-pilot-agent.service).
 - Native PDS has separate labeled data/blob volumes and no published port. Its pinned Caddy edge publishes only `127.0.0.1:45624`.
-- Almaz user unit: `prichal-pilot-edge-tunnel.service`, management bridge `172.20.0.1:34943` to Dozor's private edge. SSH uses a dedicated foreground connection and strict retained host authentication. See [installed tunnel unit](../deploy/pilot/prichal-pilot-edge-tunnel.service).
-- Almaz's existing imported `prichal.Caddyfile` contains the dedicated HTTP route behind Cloudflare. Its HTTPS upstream pins the exported private certificate, SNI `e8e82a65-7aa8-4e37-9306-0de701bf1b19.localhost` and public Host header. The main Caddyfile remained byte-identical; complete validation and graceful reload passed.
+- Main-server user unit: `prichal-pilot-edge-tunnel.service`, management bridge `172.20.0.1:34943` to the production server's private edge. SSH uses a dedicated foreground connection and strict retained host authentication. See [installed tunnel unit](../deploy/pilot/prichal-pilot-edge-tunnel.service).
+- The main server's existing imported `prichal.Caddyfile` contains the dedicated HTTP route behind Cloudflare. Its HTTPS upstream pins the exported private certificate, SNI `e8e82a65-7aa8-4e37-9306-0de701bf1b19.localhost` and public Host header. The main Caddyfile remained byte-identical; complete validation and graceful reload passed.
 - Ingress certificate fingerprint: `85:F4:0F:35:A2:F5:05:78:C5:36:4D:BE:A9:47:09:6F:DE:BF:60:40:B8:70:6E:D7:55:6C:9E:C3:64:FB:AF:C6`; expires October 17 at 00:56:38 UTC. Private certificate renewal is required before expiry and is not automated.
 
 ## Runtime checks
@@ -20,7 +20,7 @@ Public requests with normal certificate verification returned health 200, versio
 
 Authenticated ensure/status succeeded for the approved UUID. A wrong UUID and enrollment mutation returned 404; missing client certificate was rejected during TLS authentication. Restarting the agent and repeating ensure retained the exact PDS/edge container IDs and credential, policy and TLS hashes. SMTP TLS and authenticated login succeeded without sending mail. Neither this check nor sender configuration proves inbox delivery.
 
-Private reports are retained under `/srv/apps/prichal/pilot/` on Dozor and ignored `.local/pilot-artifacts/` in the development checkout. Almaz retains its route backup, candidate and validation receipt under `~/.local/state/prichal-pilot-edge/`. These directories contain runtime or private state and must not be committed.
+Private reports are retained under `/srv/apps/prichal/pilot/` on the production server and ignored `.local/pilot-artifacts/` in the development checkout. The main server retains its route backup, candidate and validation receipt under `~/.local/state/prichal-pilot-edge/`. These directories contain runtime or private state and must not be committed.
 
 ## First-account live qualification
 
@@ -36,7 +36,7 @@ The initial default-domain handle was later replaced with the publicly resolved 
 
 ## Recovery and remaining gates
 
-To remove the public pilot, restore only its preceding imported route file and gracefully reload validated Caddy, then stop its dedicated Almaz tunnel. The existing NUC route does not change. Stop the Dozor pilot edge and agent as needed, retaining policy, keys, certificates and volumes together. Avoid a second native writer. The first-account upgrade retains the preceding closed edge and Caddyfile separately for rollback.
+To remove the public pilot, restore only its preceding imported route file and gracefully reload validated Caddy, then stop its dedicated main-server tunnel. The existing app-server route does not change. Stop the production-server pilot edge and agent as needed, retaining policy, keys, certificates and volumes together. Avoid a second native writer. The first-account upgrade retains the preceding closed edge and Caddyfile separately for rollback.
 
 The PDS, edge and guard use restart policy `no`. User units restart the agent/tunnel; the agent does not automatically reconcile containers after a host reboot. Explicit authenticated ensure and health checks are required. Reboot recovery, automated certificate renewal, authenticated browser login, automated backup scheduling and management production integration remain open. An independent encrypted backup and populated offline native restore now pass; see [recovery evidence](live-pilot-recovery.md). This is a fresh pilot deployment, not a completed SUBCULT identity migration or production management release.
 

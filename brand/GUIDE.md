@@ -8,7 +8,7 @@ This guide owns Prichal's product messaging and interface rules. Logos, social a
 
 **Prichal** is the product name for this repository's managed AT Protocol PDS hosting. The repository, Go module and service identifiers stay `pds-ass` until a separate rename.
 
-Причал is Russian for a pier or berth. It is also the name of the ISS docking node (2021): a sphere with six ports where Soyuz and Progress ships attach. Accounts dock here; we keep the station running.
+Причал is Russian for a pier or berth. It is also the name of the ISS docking node (2021): a sphere with six ports where the Mac workstation and Progress ships attach. Accounts dock here; we keep the station running.
 
 The pronunciation is the Russian one, pree-CHAHL. Brand copy does not explain or correct it. Readers may say it however they like. If the meaning comes up, one quiet line is enough: *Russian for "pier."*
 

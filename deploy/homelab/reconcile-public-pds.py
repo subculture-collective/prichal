@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recover only the retained Kvant public pilot through its authenticated agent."""
+"""Recover only the retained development-host public pilot through its authenticated agent."""
 import datetime as dt
 import fcntl
 import json

@@ -1,10 +1,11 @@
+# Template: replace VM_ROOT before installing. VM_ROOT is the directory that holds the VM folders.
 [Unit]
-Description=Isolated recovery qualification of the public Kvant PDS checkpoint
+Description=Isolated recovery qualification of the public development-host PDS checkpoint
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /mnt/fast1/apps/prichal-public-pds-restore-20261012/restore-public-pds-vm.py launch
-ExecStop=/usr/bin/python3 /mnt/fast1/apps/prichal-public-pds-restore-20261012/restore-public-pds-vm.py powerdown --pid $MAINPID
+ExecStart=/usr/bin/python3 VM_ROOT/prichal-public-pds-restore-20261012/restore-public-pds-vm.py launch
+ExecStop=/usr/bin/python3 VM_ROOT/prichal-public-pds-restore-20261012/restore-public-pds-vm.py powerdown --pid $MAINPID
 TimeoutStopSec=120
 MemoryMax=5G
 CPUQuota=300%

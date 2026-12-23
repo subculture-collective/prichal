@@ -1,6 +1,6 @@
 # Staging-02 retirement preparation — October 30, 2026
 
-The owner authorized retiring the empty staging-02 fixture after preserving its backup, then reusing that node for #7's fresh API-to-native allocation drill. This uses the existing 3-vCPU/4-GiB/40-GiB disposable Kvant VM and incurs no provider spend. The first staging node and other pilots remain outside this operation.
+The owner authorized retiring the empty staging-02 fixture after preserving its backup, then reusing that node for #7's fresh API-to-native allocation drill. This uses the existing 3-vCPU/4-GiB/40-GiB disposable development-host VM and incurs no provider spend. The first staging node and other pilots remain outside this operation.
 
 ## Preservation result
 
@@ -12,7 +12,7 @@ The agent was stopped before acquiring its exclusive native-state lock. The fixe
 
 The first attempt correctly refused completion when a SQLite integrity read changed WAL/SHM cache files in the restored tree. The source was unchanged and stayed cold. The corrected procedure preserves the exact comparison restore and performs SQLite checks on a separate copy. An explicit stopped-fixture continuation used a new request key and retained the failed attempt. A real WAL regression covers this behavior. Neither attempt deleted a container, volume, management row, credential or route.
 
-The verified archive and adjacent recovery inputs were copied out of the guest into private Kvant custody. The copied archive digest matched; independent extraction matched all ten file hashes and another disposable SQLite verification passed. This provides guest-local and off-guest copies on the same physical host. It does not prove survival of Kvant loss, a full VM boot restore or application recovery after later managed writes.
+The verified archive and adjacent recovery inputs were copied out of the guest into private development-host custody. The copied archive digest matched; independent extraction matched all ten file hashes and another disposable SQLite verification passed. This provides guest-local and off-guest copies on the same physical host. It does not prove survival of development-host loss, a full VM boot restore or application recovery after later managed writes.
 
 The original agent restarted, then the existing pinned-mTLS `EnsureManaged` qualification path resumed the original containers. Final native readback confirmed healthy resources, one writer, zero accounts, unchanged credentials and stopped private predecessors. Fresh public TLS/PDS/OAuth/signup-closure/unknown-host/WebSocket checks passed. Management remains ready with one placement, four historical public checks, one retry and no unfinished jobs; no new durable public proof was committed. Node transport expiry remains October 30 at 22:18:46 UTC and needs fresh verification before subsequent live work.
 
@@ -22,7 +22,7 @@ The original agent restarted, then the existing pinned-mTLS `EnsureManaged` qual
 
 Private output is exclusive and bounded. Symlinks, special files, escaped archive members, changed source/restore contents, populated SQLite, existing request directories and excess backup size refuse. Failures leave the agent/native state stopped for inspection; the tool does not resume, retire, withdraw routing or release capacity. Recoverability must be verified before any later destructive step. It is not an API/worker command.
 
-Guest-root custody is `/var/lib/prichal-agent/managed-retirements/c3b6c1be-8493-43f4-9a79-ad6f3cbab521/`. Kvant operator custody is `~/.local/state/prichal-staging-02-bootstrap/managed-retirement-20261030/`; `native-v2/` holds the copied archive, recovery inputs and independent restore. The preceding failed guest request is `ec26439d-45c5-449c-b445-26807191d2f4`. Corrected source SHA256 is `f28c1e06d2b2776f61a90e6eb985fbc7fd0b2a830c5e7369fe2088f1db265802`; root helpers retain distinct original/v2 paths under `/usr/local/libexec/prichal/`. The installed agent binary and its keys were not replaced.
+Guest-root custody is `/var/lib/prichal-agent/managed-retirements/c3b6c1be-8493-43f4-9a79-ad6f3cbab521/`. Development-host operator custody is `~/.local/state/prichal-staging-02-bootstrap/managed-retirement-20261030/`; `native-v2/` holds the copied archive, recovery inputs and independent restore. The preceding failed guest request is `ec26439d-45c5-449c-b445-26807191d2f4`. Corrected source SHA256 is `f28c1e06d2b2776f61a90e6eb985fbc7fd0b2a830c5e7369fe2088f1db265802`; root helpers retain distinct original/v2 paths under `/usr/local/libexec/prichal/`. The installed agent binary and its keys were not replaced.
 
 Five preservation checks passed, including real SQLite/WAL archive recovery, populated-fixture refusal before stop, changed runtime/predecessor refusal, unsafe archive inputs and exclusive output. Full pinned smoke and final repository/canonical checks are recorded in the progress log. Private runtime receipts and logs remain in ignored local storage and the custody paths above.
 

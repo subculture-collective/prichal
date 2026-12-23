@@ -3,7 +3,7 @@
 The required `Verify local foundation / smoke` job keeps the existing disposable
 database, Go, frontend, recovery-boundary and CLI checks. It also builds and
 checks the actual production Caddy image. Only a successful canonical main push
-or main workflow dispatch can receive and activate that image on Dozor. Pull
+or main workflow dispatch can receive and activate that image on the production server. Pull
 requests exercise the image without deployment credentials or production access.
 
 The public site comes from the checked-out main commit's `site/` directory.
@@ -23,10 +23,10 @@ sign-up, worker execution and managed PDS admission retain their existing gates.
 ## Receiver and admission
 
 The GitHub Actions deploy job runs in the `production` environment, which
-only `main` can use, and reaches Dozor over the tailnet. It reads
+only `main` can use, and reaches the production server over the tailnet. It reads
 `DEPLOY_TARGET`, `HOMELAB_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS` from that
 environment; Gitea holds no deploy secrets. The operator owns the key; its
-review/rotation date is February 3, 2027. Dozor's authorized key for `patrick`
+review/rotation date is February 3, 2027. The production server's authorized key for `patrick`
 accepts only tailnet sources (`from="100.64.0.0/10"`) and a fixed receiver
 with the `prichal-web` profile. It refuses a shell and API-service selection.
 

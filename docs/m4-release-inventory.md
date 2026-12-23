@@ -20,7 +20,7 @@ The owner retains M4's independent serving/recovery requirement and uses the hom
 
 ## Configuration gaps that block promotion
 
-The directory name `deploy/production` does not establish production independence. Its Compose header identifies a hosted preview on Dozor. The manifest publishes the web port on Dozor's fixed LAN address, sets the fixed preview origin and uses the homelab Gitea issuer. Its Caddy configuration expects the existing external TLS/edge path. It includes PostgreSQL, API and web, with no worker or host-agent service. Moving this file unchanged to a VPS would not provide the complete managed service.
+The directory name `deploy/production` does not establish production independence. Its Compose header identifies a hosted preview on the production server. The manifest publishes the web port on the production server's fixed LAN address, sets the fixed preview origin and uses the homelab Gitea issuer. Its Caddy configuration expects the existing external TLS/edge path. It includes PostgreSQL, API and web, with no worker or host-agent service. Moving this file unchanged to a VPS would not provide the complete managed service.
 
 The [verification workflow](../.gitea/workflows/verify.yaml) runs source, boundary, smoke and customer-CLI build checks. It has no API/web/worker/agent image publication or production rollout stage. Pinned base images and green source CI do not supply published application digests.
 

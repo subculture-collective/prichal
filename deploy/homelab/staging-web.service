@@ -1,9 +1,10 @@
+# Template: replace OPERATOR_HOME before installing. OPERATOR_HOME is the operator's home directory.
 [Unit]
 Description=Prichal private staging management web
 After=network-online.target
 
 [Service]
-ExecStart=/home/onnwee/.local/share/mise/installs/node/24.15.0/bin/node /home/onnwee/.local/state/prichal-staging-management/release/management-web.mjs
+ExecStart=OPERATOR_HOME/.local/share/mise/installs/node/24.15.0/bin/node OPERATOR_HOME/.local/state/prichal-staging-management/release/management-web.mjs
 Restart=on-failure
 RestartSec=5
 UMask=0077

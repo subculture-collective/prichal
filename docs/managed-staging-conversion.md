@@ -1,6 +1,6 @@
 # Empty staging-02 managed conversion
 
-Scope: deployment `2395105c-9958-47b5-ae8b-5b0424cbfc4f`, node `60684f10-c6b2-4833-a0b8-fb9f96a7869b`, only the owner-authorized second disposable Kvant VM and loopback-35437 registry. Preserve the occupied first node, public pilot, unrelated services and the original second-node fixture's keys, volumes, containers and private configuration. Do not enable accounts or install public DNS/routes.
+Scope: deployment `2395105c-9958-47b5-ae8b-5b0424cbfc4f`, node `60684f10-c6b2-4833-a0b8-fb9f96a7869b`, only the owner-authorized second disposable development-host VM and loopback-35437 registry. Preserve the occupied first node, public pilot, unrelated services and the original second-node fixture's keys, volumes, containers and private configuration. Do not enable accounts or install public DNS/routes.
 
 PR #206 merged as `ac80348adb8a89f5baa7cbcca82506dd3fee6760` after its required check passed. The fresh native path refuses this retained private fixture. Conversion therefore needs an operator procedure; it cannot be an implicit reconciliation fallback.
 
@@ -12,7 +12,7 @@ PR #206 merged as `ac80348adb8a89f5baa7cbcca82506dd3fee6760` after its required 
 4. Stop the guest agent and obtain its exclusive ownership lock. Stop ingress before the native writer; verify exact IDs and stopped state. Create exclusive private cold archives of native data/blobs/state and a full management snapshot. Restore the native archive into an independent private directory, compare file hashes and verify SQLite integrity/zero accounts before changing identity.
 5. Rename the stopped original containers into fixed predecessor names; retain the private network/configuration and both data volumes. Install the generated identity receipt exclusively and restart the same agent with the managed runtime opt-in. Reconcile the same UUID through authenticated managed transport, retaining credential/TLS hashes and exactly one active writer. Refuse missing backup evidence or changed resource identity.
 6. Confirm management state through the scoped operator command, replay its key without another job, and run the real managed River worker with injected uncertain completion/reconstruction. Verify one placement/namespace, checking state, empty serving URL, public descriptor/OAuth identity, private WebSocket behavior, closed registration, unknown-host refusal and fresh public-certificate observation. No public-readiness claim follows from these private probes.
-7. Record rollback paths and remaining public gates in this report/progress and canonical Machinum evidence. Run the full pinned smoke gate, migration/snapshot scope checks and documentation/diff checks. Keep all retained predecessors and archives; stop local disposable verification infrastructure after checking for generated databases. Hosted CI remains separate.
+7. Record rollback paths and remaining public gates in this report/progress and canonical operations-notes evidence. Run the full pinned smoke gate, migration/snapshot scope checks and documentation/diff checks. Keep all retained predecessors and archives; stop local disposable verification infrastructure after checking for generated databases. Hosted CI remains separate.
 
 ## Rollback contract
 
@@ -39,7 +39,7 @@ The pre-creation abort was exercised: after renaming predecessors and installing
 | Management before SHA256 | `584ea26937023732394f5905c11b3f6cdb7cb6b1bc079dd45e9a76ae126cd59e` |
 | Management after SHA256 | `28a544a3fa8519391aaca23afbb1dee4d698ce7e816433e9d34cd3a6b3472368` |
 
-Both management archives restored all 66 schema-40 public tables and every sequence into separate allocator-owned databases. The before copy contained zero conversion rows; the after copy contained one. Raw/unmarked and recovery-held copies refused routing export, the source stayed unchanged, and both exact disposable copies were dropped. The archives remain private. This is same-host qualification: guest storage and the Kvant copy share the host's physical failure domain.
+Both management archives restored all 66 schema-40 public tables and every sequence into separate allocator-owned databases. The before copy contained zero conversion rows; the after copy contained one. Raw/unmarked and recovery-held copies refused routing export, the source stayed unchanged, and both exact disposable copies were dropped. The archives remain private. This is same-host qualification: guest storage and the development-host copy share the host's physical failure domain.
 
 ## Management confirmation and replay
 
@@ -57,7 +57,7 @@ The pinned smoke gate passed with `GOFLAGS=-p=2`: 56 Node checks, frontend build
 
 Initial operator preflights refused a historical systemd PID and a lowercase Docker missing-object response; those checks were corrected before native conversion. A private controller quoting error failed before remote execution. No guard was bypassed. Review subsequently required restart policy `no` for predecessors and exclusive service-override creation; readback confirmed the actual retained containers meet that policy.
 
-Private scripts, source hashes, binaries, archives, proofs and receipts are under `.local/managed-conversion/` here, `~/.local/state/prichal-staging-02-bootstrap/managed-conversion/` on Kvant, and `/var/lib/prichal-agent/managed-conversions/<operation UUID>/` in the guest. Installed agent SHA256 is `63082ef15627e693d5d8836634de7cfcbb3d41a1307b935f88c73f340d297fa0`; its preceding binary remains `node-agent.before-managed-conversion`. These are worktree candidates, not published releases. Canonical infrastructure evidence is maintained in Machinum.
+Private scripts, source hashes, binaries, archives, proofs and receipts are under `.local/managed-conversion/` here, `~/.local/state/prichal-staging-02-bootstrap/managed-conversion/` on the development host, and `/var/lib/prichal-agent/managed-conversions/<operation UUID>/` in the guest. Installed agent SHA256 is `63082ef15627e693d5d8836634de7cfcbb3d41a1307b935f88c73f340d297fa0`; its preceding binary remains `node-agent.before-managed-conversion`. These are worktree candidates, not published releases. Canonical infrastructure evidence is maintained in the private operations notes.
 
 Do not restore an older private agent over managed state. Fence the worker and agent before reviewed cold recovery; preserve new writes and both sets of resources, restore a compatible native/management checkpoint, and verify one writer and the expected identity. The automated abort refuses after new managed resources exist. Full post-creation rollback, independent/off-host recovery and unattended certificate renewal remain unqualified. The node transport leaf expires October 29, 2026 at 09:55:18 UTC.
 

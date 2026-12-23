@@ -5,7 +5,7 @@ tests:
 - name: failed public probe alerts after five minutes
   interval: 1m
   input_series:
-  - series: 'probe_success{job="blackbox-http",project="prichal",deployment="e4067ea1",host="kvant",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
+  - series: 'probe_success{job="blackbox-http",project="prichal",deployment="e4067ea1",host="build-host",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
     values: '0x10'
   alert_rule_test:
   - eval_time: 4m
@@ -16,18 +16,18 @@ tests:
     exp_alerts:
     - exp_labels:
         deployment: e4067ea1
-        host: kvant
+        host: build-host
         instance: https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health
         job: blackbox-http
         project: prichal
         severity: warning
       exp_annotations:
         summary: Managed staging-02 PDS is not answering publicly
-        description: Dozor cannot get a 2xx from https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health. Check the Almaz edge and Kvant ingress forwarding units, then the guest tenant.
+        description: The monitoring host cannot get a 2xx from https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health. Check the main-server edge and development-host ingress forwarding units, then the guest tenant.
 - name: healthy probe does not alert
   interval: 1m
   input_series:
-  - series: 'probe_success{job="blackbox-http",project="prichal",deployment="e4067ea1",host="kvant",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
+  - series: 'probe_success{job="blackbox-http",project="prichal",deployment="e4067ea1",host="build-host",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
     values: '1x20'
   alert_rule_test:
   - eval_time: 16m
@@ -46,7 +46,7 @@ tests:
         deployment: e4067ea1
         job: blackbox-http
         project: prichal
-        host: kvant
+        host: build-host
         severity: warning
       exp_annotations:
         summary: Managed staging-02 PDS has no public probe
@@ -54,7 +54,7 @@ tests:
 - name: edge certificate within a week alerts
   interval: 1m
   input_series:
-  - series: 'probe_ssl_earliest_cert_expiry{job="blackbox-http",project="prichal",deployment="e4067ea1",host="kvant",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
+  - series: 'probe_ssl_earliest_cert_expiry{job="blackbox-http",project="prichal",deployment="e4067ea1",host="build-host",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
     values: '518400+0x90'
   alert_rule_test:
   - eval_time: 61m
@@ -62,7 +62,7 @@ tests:
     exp_alerts:
     - exp_labels:
         deployment: e4067ea1
-        host: kvant
+        host: build-host
         instance: https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health
         job: blackbox-http
         project: prichal
@@ -73,7 +73,7 @@ tests:
 - name: edge certificate with a month left does not alert
   interval: 1m
   input_series:
-  - series: 'probe_ssl_earliest_cert_expiry{job="blackbox-http",project="prichal",deployment="e4067ea1",host="kvant",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
+  - series: 'probe_ssl_earliest_cert_expiry{job="blackbox-http",project="prichal",deployment="e4067ea1",host="build-host",instance="https://pds-e4067ea1f0004321852f0c67a179c0ed.subcult.tv/xrpc/_health"}'
     values: '2592000+0x90'
   alert_rule_test:
   - eval_time: 61m

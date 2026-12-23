@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed Dozor pilot operator commands. No HTTP control or management activation."""
+"""Fixed production-server pilot operator commands. No HTTP control or management activation."""
 import datetime
 import hashlib
 import importlib.util

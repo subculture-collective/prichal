@@ -1,6 +1,6 @@
 # Development instructions
 
-Read `/Users/onnwee/.homelab/HOMELAB.md` when available. Use the Blacktower routing skill for substantive coding and apply unslop to prose.
+Read `~/.homelab/HOMELAB.md` when available. Use the Blacktower routing skill for substantive coding and apply unslop to prose.
 
 The service is standalone. Do not import Subcult OS or Patchwork application code. Management PostgreSQL is separate from every PDS's SQLite databases and blobs. API code must not acquire Docker access or host credentials; host execution belongs in a restricted agent.
 

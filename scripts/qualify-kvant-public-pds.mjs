@@ -1,4 +1,4 @@
-// Read-only/public-negative qualification of the one closed Kvant pilot.
+// Read-only/public-negative qualification of the one closed development-host pilot.
 import assert from 'node:assert/strict';
 import https from 'node:https';
 import {randomBytes} from 'node:crypto';

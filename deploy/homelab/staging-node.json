@@ -5,7 +5,7 @@
   "provider": "owned-homelab",
   "region": "home-lan",
   "incrementalMonthlyProviderSpendCeilingUSD": 0,
-  "host": "kvant",
+  "host": "development-host",
   "isolation": "dedicated-ubuntu-kvm-guest",
   "nodeName": "prichal-staging-01",
   "resources": {
@@ -15,7 +15,7 @@
     "initialPdsSlotCeiling": 1
   },
   "storage": {
-    "proposedDirectory": "/mnt/fast1/apps/prichal-staging",
+    "proposedDirectory": "$VM_ROOT/prichal-staging",
     "requiredMountUUID": "6d24966a-f7db-42e5-b136-e3a6f6c3ac01"
   },
   "network": {
@@ -23,7 +23,7 @@
     "administration": "loopback-forward-over-pinned-ssh",
     "agentExposure": "private-mtls-only",
     "publicPortsOnGuest": [],
-    "publicEdgeHost": "almaz",
+    "publicEdgeHost": "main-server",
     "sshForward": "127.0.0.1:22250",
     "agentForward": "127.0.0.1:22251"
   },
@@ -34,8 +34,8 @@
     "preservedExistingPdsDomain": "pds.subcult.tv"
   },
   "backup": {
-    "destinationHost": "dozor",
-    "proposedDirectory": "/srv/recovery/kvant/prichal-staging",
+    "destinationHost": "backup-host",
+    "proposedDirectory": "$BACKUP_ROOT/prichal-staging",
     "encrypted": true,
     "restoreQualificationRequiredBeforePublicUse": true,
     "status": "empty-node-and-registry-restore-qualified"
