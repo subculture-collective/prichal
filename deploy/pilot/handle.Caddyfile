@@ -1,4 +1,4 @@
-# Installed as an additional block in Almaz's imported prichal.Caddyfile.
+# Installed as an additional block in the main server's imported prichal.Caddyfile.
 http://prichal-test.subcult.tv {
  handle /.well-known/atproto-did {
   header Content-Type text/plain

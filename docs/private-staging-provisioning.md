@@ -26,7 +26,7 @@ Do not switch an existing local fixture database to this path to move pending jo
 
 Automated checks cover opt-in parsing and default closure, mandatory transport before database startup, owner/CSRF/grant enforcement, simulation refusal, durable queue selection, stable identity/placement after uncertain host success and recovery fencing. A real PostgreSQL/River test completes an agent operation with a synthetic agent while leaving a default-queue simulation queued and creating no simulated runtime. This is an actual queue test with synthetic host behavior, not a native staging deployment.
 
-Read-only inspection of Kvant on October 28 found the dedicated staging VM and tunnel active. Registered node `1ef77d45-c6d5-4bdb-b77b-ba1103b45a66` was active with one effective slot, one operator-authorized slot and one retained placement. No ceiling, service, tenant or VM was changed.
+Read-only inspection of the development host on October 28 found the dedicated staging VM and tunnel active. Registered node `1ef77d45-c6d5-4bdb-b77b-ba1103b45a66` was active with one effective slot, one operator-authorized slot and one retained placement. No ceiling, service, tenant or VM was changed.
 
 #6 stays open until a designated spare slot is available and the new control path passes the actual staging drill: create a native PDS, interrupt after host success, resume the original operation, verify exactly one native runtime/storage namespace and placement, and retain capacity/timeout/identity rejection evidence. Existing host-controller and local-mode evidence remains dated evidence. Neither this implementation nor green local smoke completes that drill.
 

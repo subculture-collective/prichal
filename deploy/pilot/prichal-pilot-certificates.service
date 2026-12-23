@@ -1,9 +1,10 @@
+# Template: replace OPERATOR_HOME before installing. OPERATOR_HOME is the operator's home directory.
 [Unit]
 Description=Bounded disposable Prichal certificate coordinator
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python /home/onnwee/.local/state/prichal-pilot-certificates/release/certificate-coordinate.py
+ExecStart=/usr/bin/python OPERATOR_HOME/.local/state/prichal-pilot-certificates/release/certificate-coordinate.py
 TimeoutStartSec=8min
 UMask=0077
 NoNewPrivileges=true

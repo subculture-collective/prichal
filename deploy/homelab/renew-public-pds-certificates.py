@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retained-key certificate coordination for the fixed Kvant public pilot."""
+"""Retained-key certificate coordination for the fixed development-host public pilot."""
 import datetime as dt
 import fcntl
 import hashlib

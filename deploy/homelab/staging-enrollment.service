@@ -1,10 +1,11 @@
+# Template: replace OPERATOR_HOME before installing. OPERATOR_HOME is the operator's home directory.
 [Unit]
 Description=Prichal private staging qualification enrollment authority
 After=network-online.target
 
 [Service]
-EnvironmentFile=/home/onnwee/.local/state/prichal-staging-control/admin.env
-ExecStart=/home/onnwee/.local/state/prichal-staging-control/bin/node-admin serve
+EnvironmentFile=OPERATOR_HOME/.local/state/prichal-staging-control/admin.env
+ExecStart=OPERATOR_HOME/.local/state/prichal-staging-control/bin/node-admin serve
 Restart=on-failure
 RestartSec=10
 UMask=0077

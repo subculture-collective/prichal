@@ -1,11 +1,12 @@
+# Template: replace OPERATOR_HOME before installing. OPERATOR_HOME is the operator's home directory.
 [Unit]
-Description=Inspect and renew retained keys for the fixed Kvant public PDS
+Description=Inspect and renew retained keys for the fixed development-host public PDS
 After=prichal-public-pds-vm.service prichal-public-pds-agent-tunnel.service
 Requisite=prichal-public-pds-vm.service prichal-public-pds-agent-tunnel.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/onnwee/.local/state/prichal-kvant-public-pds/bin/renew-public-pds-certificates.py
+ExecStart=/usr/bin/python3 OPERATOR_HOME/.local/state/prichal-kvant-public-pds/bin/renew-public-pds-certificates.py
 TimeoutStartSec=600
 UMask=0077
 NoNewPrivileges=yes

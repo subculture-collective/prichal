@@ -45,7 +45,7 @@ cd backend
 PDS_TEST_MANAGED_NATIVE_CONTAINER="prichal-managed-env-<fresh UUIDv4>" go test -v -count=1 ./internal/nodeagent -run '^TestNativeManagedProtocolEnvironment$'
 ```
 
-The test refuses an existing container name and deletes only its newly created, ID/label-verified container. The ordinary smoke gate skips it without the explicit container selection. Private logs and source hashes are under `.local/managed-native/`. Hosted CI is a separate result. The retained Kvant fixtures, their public reservations and their short-lived transport custody were unchanged.
+The test refuses an existing container name and deletes only its newly created, ID/label-verified container. The ordinary smoke gate skips it without the explicit container selection. Private logs and source hashes are under `.local/managed-native/`. Hosted CI is a separate result. The retained development-host fixtures, their public reservations and their short-lived transport custody were unchanged.
 
 ## Pause, rollback and remaining work
 

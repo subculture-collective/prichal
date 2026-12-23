@@ -5,24 +5,24 @@ tests:
 - name: nearing expiry retains the certificate role
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_not_after_seconds{host="dozor",role="worker"}
+  - series: prichal_kvant_public_pds_certificate_not_after_seconds{host="monitoring-host",role="worker"}
     values: '86400+0x30'
   alert_rule_test:
   - eval_time: 16m
     alertname: PrichalKvantPublicPDSCertificateExpiring
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         role: worker
         severity: warning
       exp_annotations:
-        summary: Public Kvant PDS certificate expires within two days
-        description: Inspect fixed pilot renewal and guest/Almaz receipts before expiry.
+        summary: Public development-host PDS certificate expires within two days
+        description: Inspect fixed pilot renewal and guest and main-server receipts before expiry.
 - name: fresh validity does not alert
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_not_after_seconds{host="dozor",role="ingress"}
+  - series: prichal_kvant_public_pds_certificate_not_after_seconds{host="monitoring-host",role="ingress"}
     values: '604800+0x30'
   alert_rule_test:
   - eval_time: 16m
@@ -31,20 +31,20 @@ tests:
 - name: stale operator heartbeat alerts despite previous success
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_operator_success{host="dozor"}
+  - series: prichal_kvant_public_pds_certificate_operator_success{host="monitoring-host"}
     values: '1+0x150'
-  - series: prichal_kvant_public_pds_certificate_operator_last_success_seconds{host="dozor"}
+  - series: prichal_kvant_public_pds_certificate_operator_last_success_seconds{host="monitoring-host"}
     values: '0+0x150'
   alert_rule_test:
   - eval_time: 132m
     alertname: PrichalKvantPublicPDSCertificateRenewalFailed
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         severity: warning
       exp_annotations:
-        summary: Public Kvant PDS renewal failed or missed its heartbeat
+        summary: Public development-host PDS renewal failed or missed its heartbeat
 - name: missing telemetry cannot silently appear healthy
   interval: 1m
   alert_rule_test:
@@ -52,54 +52,54 @@ tests:
     alertname: PrichalKvantPublicPDSCertificateTelemetryStale
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         severity: warning
       exp_annotations:
-        summary: Public Kvant PDS certificate status is missing or stale
+        summary: Public development-host PDS certificate status is missing or stale
 
-- name: stale delivery is detected independently of Kvant
+- name: stale delivery is detected independently of the development host
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_received_seconds{host="dozor"}
+  - series: prichal_kvant_public_pds_certificate_received_seconds{host="monitoring-host"}
     values: '0+0x40'
   alert_rule_test:
   - eval_time: 27m
     alertname: PrichalKvantPublicPDSCertificateTelemetryStale
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         severity: warning
       exp_annotations:
-        summary: Public Kvant PDS certificate status is missing or stale
+        summary: Public development-host PDS certificate status is missing or stale
 - name: corrupt inspection produces critical alert
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_inspection_ok{host="dozor"}
+  - series: prichal_kvant_public_pds_certificate_inspection_ok{host="monitoring-host"}
     values: '0+0x15'
   alert_rule_test:
   - eval_time: 6m
     alertname: PrichalKvantPublicPDSCertificateInspectionFailed
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         severity: critical
       exp_annotations:
-        summary: Public Kvant PDS certificate inspection failed
+        summary: Public development-host PDS certificate inspection failed
 - name: failed renewal alerts before heartbeat ages out
   interval: 1m
   input_series:
-  - series: prichal_kvant_public_pds_certificate_operator_success{host="dozor"}
+  - series: prichal_kvant_public_pds_certificate_operator_success{host="monitoring-host"}
     values: '0+0x30'
   alert_rule_test:
   - eval_time: 11m
     alertname: PrichalKvantPublicPDSCertificateRenewalFailed
     exp_alerts:
     - exp_labels:
-        host: kvant
+        host: build-host
         project: prichal
         severity: warning
       exp_annotations:
-        summary: Public Kvant PDS renewal failed or missed its heartbeat
+        summary: Public development-host PDS renewal failed or missed its heartbeat

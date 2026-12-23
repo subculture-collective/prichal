@@ -1,5 +1,5 @@
 [Unit]
-Description=Hourly certificate inspection for the fixed Kvant public pilot
+Description=Hourly certificate inspection for the fixed development-host public pilot
 
 [Timer]
 OnActiveSec=30

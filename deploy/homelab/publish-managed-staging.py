@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Root-only Almaz managed inventory publisher; never an API or worker execution route."""
+"""Root-only main-server managed inventory publisher; never an API or worker execution route."""
 import argparse
 import datetime as dt
 import fcntl

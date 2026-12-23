@@ -13,17 +13,17 @@ groups:
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Staging-02 certificate is past its renewal point
-      description: Inspect transport-renewal/status.json and the certificate timer on Kvant; CA rotation is manual.
+      description: Inspect transport-renewal/status.json and the certificate timer on the development host; CA rotation is manual.
   - alert: PrichalStaging02CertificateInspectionFailed
     expr: prichal_staging_02_certificate_inspection_ok != 1
     for: 5m
     labels:
       severity: critical
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Staging-02 certificate status is unreadable
   - alert: PrichalStaging02CertificateTelemetryStale
@@ -32,7 +32,7 @@ groups:
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Staging-02 certificate status is missing or stale
   - alert: PrichalStaging02CertificateRenewalFailed
@@ -41,6 +41,6 @@ groups:
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Staging-02 renewal failed or missed its hourly heartbeat

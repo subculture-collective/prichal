@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kvant host operator; SSH transports only fixed commands and public certificates."""
+"""Development-host operator; SSH transports only fixed commands and public certificates."""
 import datetime
 import fcntl
 import json

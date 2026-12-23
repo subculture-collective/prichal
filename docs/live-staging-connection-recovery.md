@@ -1,14 +1,14 @@
 # Connected staging checkpoint recovery — October 11, 2026
 
-**PASS: isolated recovery of the connected Kvant staging node and its management registry.** The independent Dozor checkpoint and independent recovery-key copy recovered the managed PDS runtime, registered identity, retained placement, operator/owner access and applied service generation. The PDS has zero accounts; this is not populated account recovery or public cutover.
+**PASS: isolated recovery of the connected development-host staging node and its management registry.** The independent monitoring-host checkpoint and independent recovery-key copy recovered the managed PDS runtime, registered identity, retained placement, operator/owner access and applied service generation. The PDS has zero accounts; this is not populated account recovery or public cutover.
 
 PR #144 is merged at `400396df28cd465bfea02e41c454a7fa4bfc4f3d`, with a successful main smoke check. The live management runtime continues using source commit `12bda879` and its pinned image. No production management release changed during this qualification.
 
 ## Independent source and isolation
 
-The checkpoint is Dozor's `/srv/recovery/kvant/prichal-staging/staging-connection-20261011.pvm`, ciphertext SHA-256 `7c6195a3f3f0f38b0716584537b64b2ab8a12882569718f65e4d0883fdfaab78`. Its separate private key was retrieved from Dozor's existing recovery-key custody. AES-256-GCM authentication and the trusted plaintext digest `4637cecc01948adc9c633a91c0b97493f3eb9753dc34525d5a30cf576286f7e2` passed before extraction. The archive contains 96 members. Only the fixed VM/control/management/recovery paths are allowed; absolute paths, traversal, links and special files are refused.
+The checkpoint is the monitoring host's `$BACKUP_ROOT/prichal-staging/staging-connection-20261011.pvm`, ciphertext SHA-256 `7c6195a3f3f0f38b0716584537b64b2ab8a12882569718f65e4d0883fdfaab78`. Its separate private key was retrieved from the monitoring host's existing recovery-key custody. AES-256-GCM authentication and the trusted plaintext digest `4637cecc01948adc9c633a91c0b97493f3eb9753dc34525d5a30cf576286f7e2` passed before extraction. The archive contains 96 members. Only the fixed VM/control/management/recovery paths are allowed; absolute paths, traversal, links and special files are refused.
 
-The fresh fixture root is `/mnt/fast1/apps/prichal-connection-restore-20261011`, mode 0700. Its independent 40 GiB disk passed `qemu-img check`. A transient, non-enabled user service booted the restored three-CPU/4 GiB guest with QEMU `restrict=yes` and only loopback SSH port 22253. No management agent tunnel was installed. The original SSH host key was pinned at the fixture port. A guest connection attempt to external TCP 443 was blocked.
+The fresh fixture root is `$FAST_STORAGE/apps/prichal-connection-restore-20261011`, mode 0700. Its independent 40 GiB disk passed `qemu-img check`. A transient, non-enabled user service booted the restored three-CPU/4 GiB guest with QEMU `restrict=yes` and only loopback SSH port 22253. No management agent tunnel was installed. The original SSH host key was pinned at the fixture port. A guest connection attempt to external TCP 443 was blocked.
 
 Management restoration used project `prichal-connection-restore`, an independent PostgreSQL volume/database and Docker network marked `internal=true`. None of its containers published ports or used host networking. API, disposable issuer and restored frontend share a bounded sandbox network namespace. No worker or observer runs in this fixture; registry endpoints pointing to the live node cannot cause reconciliation. An external TCP connection probe from that namespace was blocked. API mounts use copied management keys and copied artifacts only, without node, signer, SSH or Docker credentials.
 
@@ -41,6 +41,6 @@ Fifteen homelab operator tests, Python syntax, Node syntax and Compose configura
 
 ## Live continuity and remaining gates
 
-Fresh NUC, Dozor pilot and private staging native health returned `0.4.5027`, `0.4.5036` and `0.4.5036`. Kuznya and live staging VM PIDs remained 930757 and 1994020. The live management observer, certificate timer and placement remain independent of the stopped restore fixture.
+Fresh the app server, monitoring-host pilot and private staging native health returned `0.4.5027`, `0.4.5036` and `0.4.5036`. The CI VM and live staging VM PIDs remained 930757 and 1994020. The live management observer, certificate timer and placement remain independent of the stopped restore fixture.
 
 Public staging routing, production sign-in/management integration, populated account recovery, scheduled checkpoint acquisition, naturally due certificate renewal/alerts, unattended native reconciliation after guest boot and physical host-loss cutover remain unqualified. This test recovers an isolated copy; it does not authorize replacing a live registry, enrolled identity or route with checkpoint state.

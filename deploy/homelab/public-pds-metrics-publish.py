@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Read bounded renewal receipts and publish status using a restricted SSH identity."""
+"""Read bounded renewal receipts and publish status using a restricted SSH identity.
+
+The receiver is set by PRICHAL_METRICS_TARGET (user@address of the monitoring host).
+"""
 import fcntl
 import json
 import math
@@ -87,7 +90,7 @@ def main():
         result = subprocess.run(['ssh', '-T', '-i', str(ROOT / 'publisher.key'), '-o', 'IdentitiesOnly=yes',
             '-o', 'UserKnownHostsFile=' + str(ROOT / 'known_hosts'), '-o', 'StrictHostKeyChecking=yes',
             '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '-o', 'ControlMaster=no', '-o', 'ControlPath=none',
-            'onnwee@10.0.0.57'], input=json.dumps(value).encode(), capture_output=True, timeout=30)
+            os.environ['PRICHAL_METRICS_TARGET']], input=json.dumps(value).encode(), capture_output=True, timeout=30)
         if result.returncode or json.loads(result.stdout) != {'published': True}:
             raise RuntimeError('Restricted status publication failed')
         fd, candidate = tempfile.mkstemp(dir=ROOT, prefix='.state-')

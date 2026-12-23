@@ -8,7 +8,7 @@ Research checked September 30, 2026. This revision follows the user's clarified 
 Sell a managed home for an event collective or small cultural organization, with a public presence and a working team/event workflow. PDS hosting supports identity and public records as it matures within that package.
 
 ### Cited findings
-- Subcult OS already represents a complete first event lifecycle in its README and actual route registrations, including workspace invitations, public event pages, free reservations, check-in and reports. [README](/Users/onnwee/Projects/subcult/subcult-os/README.md); [Routes](/Users/onnwee/Projects/subcult/subcult-os/backend/internal/app/app.go)
+- Subcult OS already represents a complete first event lifecycle in its README and actual route registrations, including workspace invitations, public event pages, free reservations, check-in and reports. [README](~/Projects/subcult/subcult-os/README.md); [Routes](~/Projects/subcult/subcult-os/backend/internal/app/app.go)
 - Patchwork represents a complementary mutual-aid application, but current startup still uses fixture services and in-memory organization state. [Pinned API startup](https://github.com/PatrickFanella/patchwork/blob/7498e47f2471b349e0f3fa2e8415f150b5e28ad9/services/api/src/index.ts); [Organization service](https://github.com/PatrickFanella/patchwork/blob/7498e47f2471b349e0f3fa2e8415f150b5e28ad9/services/api/src/org-portal-service.ts)
 
 ### Inferences
@@ -30,7 +30,7 @@ The customer owns their domain and operational data; we operate the installation
 ### Cited findings
 - Domain handles can be used without changing PDS hosts. [Bluesky domain guide](https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial)
 - AT documentation distinguishes data hosting from application hosting and requires distinct app/PDS domain arrangements. [Self-hosting](https://atproto.com/guides/self-hosting); [Production guidance](https://atproto.com/guides/going-to-production)
-- Subcult OS assigns private operations to Postgres and intended public cultural records to creator PDS repositories; provisioning and simultaneous Patchwork integration are excluded from its first consolidated release. [Development brief](/Users/onnwee/Projects/subcult/subcult-os/docs/development/development-brief.md)
+- Subcult OS assigns private operations to Postgres and intended public cultural records to creator PDS repositories; provisioning and simultaneous Patchwork integration are excluded from its first consolidated release. [Development brief](~/Projects/subcult/subcult-os/docs/development/development-brief.md)
 
 ### Inferences
 - Begin with manual provisioning and isolated application/database installations per pilot customer. Choose the PDS endpoint separately after security and identity review; avoid assuming `pds.customer-domain` is an appropriate companion to an OAuth app on that same site.
@@ -40,7 +40,7 @@ The customer owns their domain and operational data; we operate the installation
 
 ### Gaps
 - Control plane, branding/domain routing, complete application exports, fleet recovery and billing still need concrete design and qualification.
-- Current Subcult OS AT OAuth is disabled pending live qualification and public AT writing is not implemented. Sell demonstrated application workflows before making federation promises. [README](/Users/onnwee/Projects/subcult/subcult-os/README.md)
+- Current Subcult OS AT OAuth is disabled pending live qualification and public AT writing is not implemented. Sell demonstrated application workflows before making federation promises. [README](~/Projects/subcult/subcult-os/README.md)
 
 ## How should we validate demand and economics?
 
@@ -49,7 +49,7 @@ Run a paid concierge pilot around one useful organizational workflow. The recurr
 
 ### Cited findings
 - Application hosting and data hosting are distinct operations in the AT stack. [Self-hosting](https://atproto.com/guides/self-hosting)
-- Subcult OS requires web, API, Postgres, media, configured mail and optional workers. [README](/Users/onnwee/Projects/subcult/subcult-os/README.md)
+- Subcult OS requires web, API, Postgres, media, configured mail and optional workers. [README](~/Projects/subcult/subcult-os/README.md)
 
 ### Inferences
 All prices and thresholds are proposed experiments.

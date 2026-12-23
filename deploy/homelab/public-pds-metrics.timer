@@ -1,5 +1,5 @@
 [Unit]
-Description=Publish public Kvant pilot status every five minutes
+Description=Publish public development-host pilot status every five minutes
 
 [Timer]
 OnActiveSec=20

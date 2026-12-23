@@ -135,7 +135,7 @@ func TestPinnedPublicProtocolAndFailures(t *testing.T) {
 }
 
 func TestDNSAndSystemTrustFailClosed(t *testing.T) {
-	for _, ip := range []string{"127.0.0.1", "10.0.0.50", "100.64.0.1", "169.254.169.254", "192.0.2.1", "198.18.0.1", "::1", "::ffff:10.0.0.1", "64:ff9b::a00:1", "2001:db8::1", "2002:a00:1::", "fc00::1", "fe80::1", "3fff::1"} {
+	for _, ip := range []string{"127.0.0.1", "10.20.30.40", "100.64.0.1", "169.254.169.254", "192.0.2.1", "198.18.0.1", "::1", "::ffff:10.0.0.1", "64:ff9b::a00:1", "2001:db8::1", "2002:a00:1::", "fc00::1", "fe80::1", "3fff::1"} {
 		if PublicAddress(netip.MustParseAddr(ip)) {
 			t.Fatalf("special address accepted: %s", ip)
 		}
@@ -147,7 +147,7 @@ func TestDNSAndSystemTrustFailClosed(t *testing.T) {
 	}
 	p, calls := fixture(t, "")
 	p.lookup = func(context.Context, string, string) ([]netip.Addr, error) {
-		return []netip.Addr{netip.MustParseAddr("1.1.1.1"), netip.MustParseAddr("10.0.0.50")}, nil
+		return []netip.Addr{netip.MustParseAddr("1.1.1.1"), netip.MustParseAddr("10.20.30.40")}, nil
 	}
 	if result := p.Check(context.Background(), instance); result.Code != "dns" || calls.Load() != 0 {
 		t.Fatal("mixed private answer reached transport")

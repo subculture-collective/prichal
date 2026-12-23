@@ -8,17 +8,17 @@ groups:
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Managed staging-02 PDS is not answering publicly
-      description: Dozor cannot get a 2xx from {{ $labels.instance }}. Check the Almaz edge and Kvant ingress forwarding units, then the guest tenant.
+      description: The monitoring host cannot get a 2xx from {{ $labels.instance }}. Check the main-server edge and development-host ingress forwarding units, then the guest tenant.
   - alert: PrichalStaging02PublicProbeMissing
     expr: absent(probe_success{job="blackbox-http",project="prichal",deployment="e4067ea1"})
     for: 15m
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Managed staging-02 PDS has no public probe
       description: Restore the blackbox-http target, or remove these rules as part of a reviewed endpoint withdrawal.
@@ -28,7 +28,7 @@ groups:
     labels:
       severity: warning
       project: prichal
-      host: kvant
+      host: build-host
     annotations:
       summary: Managed staging-02 PDS edge certificate expires within a week
       description: The public edge certificate for {{ $labels.instance }} has not renewed.
