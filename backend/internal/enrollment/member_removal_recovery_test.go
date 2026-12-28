@@ -83,7 +83,7 @@ func TestMemberRemovalManagementSnapshotRecovery(t *testing.T) {
 				}
 				State struct{ Running bool }
 			}
-			if json.Unmarshal(docker(nil, "inspect", "--format", "{{json .}}", container), &host) != nil || !host.State.Running || host.Config.Labels["com.docker.compose.project"] != "prichal-storage-qualification" || host.Config.Labels["com.docker.compose.service"] != "db" || host.Config.Image != "postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73" {
+			if json.Unmarshal(docker(nil, "inspect", "--format", "{{json .}}", container), &host) != nil || !host.State.Running || host.Config.Labels["com.docker.compose.project"] != "prichal-storage-qualification" || host.Config.Labels["com.docker.compose.service"] != "db" || host.Config.Image != "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325" {
 				t.Fatal("fixed qualification PostgreSQL required")
 			}
 			member := acceptedRemovalMember(t, f, 970, "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb")

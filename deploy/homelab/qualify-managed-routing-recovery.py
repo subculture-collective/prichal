@@ -13,7 +13,7 @@ import uuid
 PARENT = Path.home() / '.local/state/prichal-staging-02-bootstrap'
 ROOT = PARENT / 'managed-routing'
 CONTAINER = 'prichal-staging-02-registry-postgres-1'
-IMAGE = 'postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73'
+IMAGE = 'postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325'
 RECOVERY = re.compile(r'^pds_recovery_[a-f0-9]{32}$')
 
 
