@@ -21,7 +21,7 @@ case "${1:-}" in
       --tmpfs /var/lib/postgresql/data:rw,size=256m \
       --memory 512m --cpus 1 \
       -e POSTGRES_USER=pds_ci -e POSTGRES_DB=pds_ci -e POSTGRES_PASSWORD=disposable-ci-only \
-      postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+      postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     container_id=$(cat .local/ci-db.id)
     for attempt in {1..30}; do
       # Probe over TCP: the image's first-run setup server answers only on the

@@ -16,7 +16,7 @@ for(const line of checksums.trim().split('\n')) {const match=/^([a-f0-9]{64})  (
 assert.deepEqual([...hashes.keys()].sort(),expected);
 function digest(path){const info=lstatSync(path);assert.ok(info.isFile()&&!info.isSymbolicLink());return createHash('sha256').update(readFileSync(path)).digest('hex');}
 for(const [name,hash] of hashes)assert.equal(digest('.local/cli-build/'+name),hash);
-const image='sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73';
+const image='sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325';
 if(appleSilicon){const inspect=spawnSync('docker',['image','inspect',image,'--format','{{.Architecture}}'],{encoding:'utf8',timeout:10000});assert.equal(inspect.status,0);assert.equal(inspect.stdout.trim(),'arm64');}
 function resources(){const ps=spawnSync('docker',['ps','-aq'],{encoding:'utf8',timeout:10000}),volumes=spawnSync('docker',['volume','ls','--format','{{.Name}}'],{encoding:'utf8',timeout:10000});assert.equal(ps.status,0);assert.equal(volumes.status,0);return {containers:ps.stdout.trim().split('\n').filter(Boolean).sort(),volumes:volumes.stdout.trim().split('\n').filter(Boolean).sort()};}
 const before=appleSilicon?resources():null,matrix=[];
